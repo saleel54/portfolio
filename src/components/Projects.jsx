@@ -1,190 +1,246 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Eye, ShieldAlert, Cpu, Calendar, BarChart3, ArrowUpRight } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 
-const ProjectCard = ({ project, index }) => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+const HireLensVisual = () => {
+  const [hasScreenshot, setHasScreenshot] = useState(true);
 
-  const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % project.images.length);
-  };
-
-  const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + project.images.length) % project.images.length);
-  };
+  if (hasScreenshot) {
+    return (
+      <div className="absolute inset-0 bg-[#06070a] flex flex-col justify-between overflow-hidden group/browser">
+        {/* Browser Header Bar */}
+        <div className="flex items-center justify-between px-3 py-2 bg-[#0d0d12] border-b border-zinc-800/80 z-10">
+          <div className="flex space-x-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80 inline-block"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#eab308]/80 inline-block"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#22c55e]/80 inline-block"></span>
+          </div>
+          <div className="text-[9px] text-zinc-500 bg-zinc-950 border border-zinc-850 px-6 py-0.5 rounded font-mono select-none">
+            hirelens.app
+          </div>
+          <div className="w-8"></div>
+        </div>
+        {/* Real Screenshot Wrapper */}
+        <div className="relative flex-grow overflow-hidden bg-zinc-950">
+          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent z-10 opacity-30"></div>
+          <img 
+            src="/images/hirelens.png" 
+            alt="HireLens AI Real Screenshot" 
+            onError={() => setHasScreenshot(false)}
+            className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105" 
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6 }}
-      className={`flex flex-col lg:flex-row gap-8 lg:gap-16 items-center ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}
-    >
-      <div className="w-full lg:w-1/2 relative group">
-        <div className="absolute inset-0 bg-primary/20 rounded-2xl transform translate-x-3 translate-y-3 transition-transform group-hover:translate-x-4 group-hover:translate-y-4 -z-10"></div>
-        <div className="relative rounded-2xl overflow-hidden border border-card-border bg-card shadow-lg aspect-[4/3] group/carousel">
-          <AnimatePresence mode="wait">
-            <motion.img 
-              key={currentImageIndex}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              src={project.images[currentImageIndex]} 
-              alt={`${project.title} - Image ${currentImageIndex + 1}`} 
-              className="absolute inset-0 object-cover w-full h-full transform transition-transform duration-700 group-hover:scale-105"
-            />
-          </AnimatePresence>
-          
-          {/* Navigation Controls */}
-          {project.images.length > 1 && (
-            <>
-              <button 
-                onClick={(e) => { e.preventDefault(); prevImage(); }}
-                className="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-black/80 text-white rounded-full opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 z-20"
-              >
-                <ChevronLeft size={20} />
-              </button>
-              <button 
-                onClick={(e) => { e.preventDefault(); nextImage(); }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-black/80 text-white rounded-full opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 z-20"
-              >
-                <ChevronRight size={20} />
-              </button>
-              
-              {/* Dots */}
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
-                {project.images.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={(e) => { e.preventDefault(); setCurrentImageIndex(i); }}
-                    className={`w-2 h-2 rounded-full transition-colors ${i === currentImageIndex ? 'bg-primary' : 'bg-white/50 hover:bg-white/80'}`}
-                  />
-                ))}
-              </div>
-            </>
-          )}
-
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 backdrop-blur-sm pointer-events-none z-10">
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="p-3 bg-white text-black rounded-full hover:scale-110 transition-transform pointer-events-auto">
-              <FaGithub size={20} />
-            </a>
-            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="p-3 bg-primary text-white rounded-full hover:scale-110 transition-transform pointer-events-auto">
-              <ExternalLink size={20} />
-            </a>
-          </div>
+    <div className="absolute inset-0 bg-zinc-950 flex flex-col justify-between p-6">
+      <div className="flex items-center justify-between">
+        <span className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest">HL-PIPELINE // ACTIVE</span>
+        <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+      </div>
+      <div className="flex items-center justify-center py-4">
+        {/* Simple ATS Dial Vector */}
+        <div className="w-24 h-24 rounded-full border-4 border-zinc-800 border-t-indigo-500 flex items-center justify-center relative">
+          <span className="font-display font-black text-xl text-white">88%</span>
+          <span className="absolute -bottom-5 text-[8px] text-zinc-500 uppercase tracking-widest">ATS Match</span>
         </div>
       </div>
-
-      <div className="w-full lg:w-1/2 flex flex-col justify-center">
-        <h4 className="text-2xl font-bold text-text mb-4">{project.title}</h4>
-        <div className="bg-card border border-card-border p-6 rounded-xl shadow-sm mb-6">
-          <p className="text-text/80 leading-relaxed">
-            {project.description}
-          </p>
-        </div>
-        
-        <div className="mb-6">
-          <h5 className="text-sm font-semibold text-text mb-3">Key Features:</h5>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {project.features.map((feature, fIndex) => (
-              <li key={fIndex} className="flex items-center text-sm text-text/70">
-                <span className="w-1.5 h-1.5 bg-primary rounded-full mr-2"></span>
-                {feature}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="flex flex-wrap gap-2 mt-auto">
-          {project.tech.map((tech, tIndex) => (
-            <span 
-              key={tIndex} 
-              className="px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-md"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+      <div className="flex justify-between items-center text-[9px] font-mono text-zinc-500 border-t border-zinc-900 pt-3">
+        <span>CLERK_AUTH // SECURE</span>
+        <span>GEMINI_1.5 // ENABLED</span>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
 const Projects = () => {
   const projects = [
     {
-      title: "Localynk – Smart Labour Management",
-      description: "A full-stack labour management platform designed to streamline workforce coordination, task assignment, and management workflows.",
-      features: ["Authentication system", "Labour/task management", "Responsive dashboard", "Database optimization", "Session handling"],
-      tech: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
-      github: "https://github.com",
-      demo: "https://example.com",
-      images: [
-        "/images/localynk.png",
-        "/images/localynk1.png",
-        "/images/localink3.png",
-        "/images/localink4.png"
-      ]
+      title: "HireLens AI",
+      tagline: "Flagship AI Platform",
+      description: "AI-powered resume optimization and simulated voice interview sandbox detecting ATS discrepancies and matching competencies using Gemini AI models.",
+      tech: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Gemini AI"],
+      github: "https://github.com/saleel54",
+      demo: "https://hirelensbyyastudio.vercel.app",
+      linkText: "Explore Flagship Launch",
+      isFeatured: true,
+      visual: <HireLensVisual />
     },
     {
-      title: "Ozar – Fashion E-Commerce",
-      description: "A modern clothing store management and e-commerce system featuring product management, responsive UI, and secure backend functionality.",
-      features: ["Product CRUD", "Order management", "Admin dashboard", "Responsive design", "Authentication"],
-      tech: ["PHP", "MySQL", "HTML", "CSS", "Tailwind"],
-      github: "https://github.com",
+      title: "TruPix AI",
+      tagline: "AI Authenticity Detection System",
+      description: "Automated image authenticity verification platform detecting deepfakes, AI-generated art, and metadata manipulation using convolutional neural networks.",
+      tech: ["Next.js", "FastAPI", "Python", "CNN", "Machine Learning"],
+      github: "https://github.com/saleel54",
       demo: "https://example.com",
-      images: [
-        "/images/ozar.png",
-        "/images/ozar1.png",
-        "/images/ozar2.png",
-        "/images/ozar3.png"
-      ]
+      linkText: "View Case Study",
+      isFeatured: false,
+      visual: (
+        <div className="absolute inset-0 bg-[#06070a] flex flex-col justify-between overflow-hidden group/browser">
+          {/* Browser Header Bar */}
+          <div className="flex items-center justify-between px-3 py-2 bg-[#0d0d12] border-b border-zinc-800/80 z-10">
+            <div className="flex space-x-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80 inline-block"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-[#eab308]/80 inline-block"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-[#22c55e]/80 inline-block"></span>
+            </div>
+            <div className="text-[9px] text-zinc-500 bg-zinc-950 border border-zinc-850 px-6 py-0.5 rounded font-mono select-none">
+              trupix.dev
+            </div>
+            <div className="w-8"></div>
+          </div>
+          {/* Real Screenshot Wrapper */}
+          <div className="relative flex-grow overflow-hidden bg-zinc-950">
+            <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent z-10 opacity-30"></div>
+            <img 
+              src="/images/trupix.png" 
+              alt="TruPix AI Real Screenshot" 
+              className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105" 
+            />
+          </div>
+        </div>
+      )
     },
     {
-      title: "Trupix – Image Authenticity System",
-      description: "An advanced machine learning system that verifies image authenticity, accurately identifying whether an image is real or AI-generated using custom trained datasets.",
-      features: ["Real vs. AI detection", "Dataset-trained models", "Authenticity confidence score", "Interactive image analysis", "Detailed detection reports"],
-      tech: ["Python", "TensorFlow", "FastAPI", "React", "Tailwind CSS"],
-      github: "https://github.com",
+      title: "Localynk",
+      tagline: "Labour Management Ecosystem",
+      description: "A comprehensive labour management ecosystem facilitating real-time coordination, dynamic scheduling, and automated billing for local services.",
+      tech: ["React", "PostgreSQL", "PHP", "MySQL", "JavaScript"],
+      github: "https://github.com/saleel54",
       demo: "https://example.com",
-      images: [
-        "/images/trupix.png",
-        "/images/trupix1.png",
-        "/images/trupix2.png",
-        "/images/trupix3.png"
-      ]
+      linkText: "Explore Platform",
+      isFeatured: false,
+      visual: (
+        <div className="absolute inset-0 bg-[#07090e] flex flex-col justify-between overflow-hidden group/browser">
+          {/* Browser Header Bar */}
+          <div className="flex items-center justify-between px-3 py-2 bg-[#0d0d12] border-b border-zinc-800/80 z-10">
+            <div className="flex space-x-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80 inline-block"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-[#eab308]/80 inline-block"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-[#22c55e]/80 inline-block"></span>
+            </div>
+            <div className="text-[9px] text-zinc-500 bg-zinc-950 border border-zinc-850 px-6 py-0.5 rounded font-mono select-none">
+              localynk.app
+            </div>
+            <div className="w-8"></div>
+          </div>
+          {/* Real Screenshot Wrapper */}
+          <div className="relative flex-grow overflow-hidden bg-zinc-950">
+            <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent z-10 opacity-30"></div>
+            <img 
+              src="/images/localynk.png" 
+              alt="Localynk Real Screenshot" 
+              className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105" 
+            />
+          </div>
+        </div>
+      )
     }
   ];
 
   return (
-    <section id="projects" className="py-24 bg-card/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="py-28 relative overflow-hidden bg-[#09090b]">
+      {/* Background Dots */}
+      <div className="absolute inset-0 bg-dots opacity-20 pointer-events-none"></div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5 }}
-          className="mb-16 md:flex md:items-end md:justify-between"
+          className="mb-16 max-w-2xl"
         >
-          <div>
-            <h2 className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Portfolio</h2>
-            <h3 className="text-3xl md:text-4xl font-bold text-text">Featured Projects</h3>
-          </div>
-          <div className="mt-4 md:mt-0">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-primary hover:text-primary/80 font-medium transition-colors">
-              View all on GitHub <ArrowRight className="ml-2 h-4 w-4" />
-            </a>
-          </div>
+          <span className="text-xs font-bold text-[#a2c2fc] uppercase tracking-widest mb-3 block">
+            SELECTED SUITE
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+            Products & Projects
+          </h2>
+          <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
+            A selection of tools and platforms built to solve real-world complexities through code.
+          </p>
         </motion.div>
 
-        <div className="space-y-16 lg:space-y-24">
+        {/* Dynamic Project Grid */}
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
           {projects.map((project, index) => (
-            <ProjectCard key={index} project={project} index={index} />
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              className={`group flex flex-col rounded-3xl border border-zinc-850 bg-[#0c0d12]/60 hover:bg-[#111219]/90 hover:border-zinc-700/60 overflow-hidden shadow-xl transition-all duration-500 ${
+                project.isFeatured ? 'md:col-span-2 md:flex-row' : ''
+              }`}
+            >
+              {/* Visual Presentation Frame */}
+              <div className={`relative aspect-[16/10] bg-[#07080b] border-b border-zinc-800/60 overflow-hidden ${
+                project.isFeatured ? 'md:w-1/2 md:aspect-auto md:border-b-0 md:border-r border-zinc-800/60' : 'w-full'
+              }`}>
+                {project.visual}
+
+                {/* Tech Badge overlays at the bottom left of card media */}
+                <div className="absolute bottom-4 left-4 flex flex-wrap gap-1.5 z-20">
+                  {project.tech.slice(0, 2).map((tag, tIdx) => (
+                    <span 
+                      key={tIdx} 
+                      className="px-2 py-0.5 bg-zinc-950/80 border border-zinc-800 text-[10px] font-mono text-zinc-300 rounded font-semibold"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Text Description Frame */}
+              <div className={`p-6 sm:p-8 flex flex-col justify-between ${
+                project.isFeatured ? 'md:w-1/2' : 'w-full'
+              }`}>
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[10px] font-bold text-[#a2c2fc] uppercase tracking-wider">
+                      {project.tagline}
+                    </span>
+                    <div className="flex gap-2">
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-zinc-500 hover:text-white transition-colors"
+                      >
+                        <FaGithub size={16} />
+                      </a>
+                    </div>
+                  </div>
+                  
+                  <h3 className="text-xl sm:text-2xl font-bold text-white mb-4 group-hover:text-[#a2c2fc] transition-colors">
+                    {project.title}
+                  </h3>
+                  
+                  <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed mb-6">
+                    {project.description}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#a2c2fc] group-hover:text-[#b5d0ff] transition-all cursor-pointer">
+                  <a href={project.demo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">
+                    {project.linkText}
+                    <ArrowRight size={14} className="mt-0.5 group-hover:translate-x-1.5 transition-transform duration-300" />
+                  </a>
+                </div>
+              </div>
+
+            </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   );

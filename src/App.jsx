@@ -1,6 +1,7 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import FeaturedProduct from './components/FeaturedProduct';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Achievements from './components/Achievements';
@@ -15,6 +16,7 @@ function App() {
       <main className="flex-grow">
         <Hero />
         <About />
+        <FeaturedProduct />
         <Skills />
         <Projects />
         <Achievements />
