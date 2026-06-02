@@ -21,6 +21,18 @@ const Navbar = () => {
     { name: 'Achievements', href: '#achievements' },
   ];
 
+  const handleMobileLinkClick = (e, href) => {
+    e.preventDefault();
+    setIsOpen(false);
+    
+    const targetElement = document.querySelector(href);
+    if (targetElement) {
+      setTimeout(() => {
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+      }, 150); // Smooth scroll after the menu starts collapsing
+    }
+  };
+
   return (
     <nav className={`fixed w-full z-50 top-0 transition-all duration-300 ${
       isScrolled 
@@ -99,7 +111,7 @@ const Navbar = () => {
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={() => setIsOpen(false)}
+                  onClick={(e) => handleMobileLinkClick(e, link.href)}
                   className="block px-3 py-2.5 rounded-lg text-base font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/30 transition-all border border-transparent hover:border-zinc-800/40"
                 >
                   {link.name}
